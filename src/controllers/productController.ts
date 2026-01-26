@@ -31,6 +31,7 @@ export const createProduct = async (req: AuthRequest, res: Response): Promise<vo
 
 export const getAllProducts = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
+    console.log("09009");
     const { category, minPrice, maxPrice, search, page = 1, limit = 10 } = req.query;
 
     const query: any = {};

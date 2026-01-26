@@ -56,6 +56,7 @@ export interface IOrder extends Document {
   paymentMethod: string;
   totalAmount: number;
   orderStatus: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+  paymentStatus: 'pending' | 'processing' | 'completed';
   invoiceNumber: string;
   createdAt: Date;
   updatedAt: Date;

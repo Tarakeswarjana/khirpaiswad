@@ -164,20 +164,45 @@ export const getAllOrders = async (req: AuthRequest, res: Response): Promise<voi
 
 export const updateOrderStatus = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
-    const { status } = req.body;
+    const { status, paymentStatus } = req.body;
 
-    const validStatuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
-    if (!validStatuses.includes(status)) {
+    const updateData: any = {};
+
+    if (status) {
+      const validStatuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+      if (!validStatuses.includes(status)) {
+        res.status(400).json({
+          success: false,
+          message: 'Invalid order status',
+        });
+        return;
+      }
+      updateData.orderStatus = status;
+    }
+
+    if (paymentStatus) {
+      const validPaymentStatuses = ['pending', 'processing', 'completed'];
+      if (!validPaymentStatuses.includes(paymentStatus)) {
+        res.status(400).json({
+          success: false,
+          message: 'Invalid payment status',
+        });
+        return;
+      }
+      updateData.paymentStatus = paymentStatus;
+    }
+
+    if (Object.keys(updateData).length === 0) {
       res.status(400).json({
         success: false,
-        message: 'Invalid order status',
+        message: 'No valid status to update',
       });
       return;
     }
 
     const order = await Order.findByIdAndUpdate(
       req.params.id,
-      { orderStatus: status },
+      updateData,
       { new: true }
     );
 
@@ -227,6 +252,7 @@ export const getInvoice = async (req: AuthRequest, res: Response): Promise<void>
       invoiceNumber: order.invoiceNumber,
       orderDate: order.createdAt,
       orderStatus: order.orderStatus,
+      paymentStatus: order.paymentStatus,
       items: order.orderItems.map((item) => ({
         name: item.name,
         quantity: item.quantity,
