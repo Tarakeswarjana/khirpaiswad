@@ -169,7 +169,7 @@ export const updateOrderStatus = async (req: AuthRequest, res: Response): Promis
     const updateData: any = {};
 
     if (status) {
-      const validStatuses = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+      const validStatuses = ['pending', 'confirm', 'processing', 'shipped', 'delivered', 'cancelled'];
       if (!validStatuses.includes(status)) {
         res.status(400).json({
           success: false,

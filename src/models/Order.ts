@@ -44,7 +44,7 @@ const orderSchema = new Schema<IOrder>(
     },
     orderStatus: {
       type: String,
-      enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled'],
+      enum: ['pending', 'confirm', 'processing', 'shipped', 'delivered', 'cancelled'],
       default: 'pending',
     },
     paymentStatus: {

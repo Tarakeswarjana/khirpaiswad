@@ -49,8 +49,13 @@ router.put(
   authorize('admin'),
   [
     body('status')
-      .isIn(['pending', 'processing', 'shipped', 'delivered', 'cancelled'])
+      .optional()
+      .isIn(['pending', 'confirm', 'processing', 'shipped', 'delivered', 'cancelled'])
       .withMessage('Invalid order status'),
+    body('paymentStatus')
+      .optional()
+      .isIn(['pending', 'processing', 'completed'])
+      .withMessage('Invalid payment status'),
     validate,
   ],
   updateOrderStatus
